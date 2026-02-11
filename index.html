@@ -1,6 +1,494 @@
-<html>
-<h1> This is my first web page powered by GitHub Pages </h>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baby Schedule Logger</title>
+    <style>
+      :root {
+        --bg: #f4f8ff;
+        --card: #ffffff;
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --primary: #0d9488;
+        --primary-dark: #0f766e;
+        --border: #dbe4f0;
+      }
 
-Thanks GitHub!
+      * {
+        box-sizing: border-box;
+      }
 
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(180deg, #eef6ff 0%, #f7fbff 40%, #f4f8ff 100%);
+        color: var(--ink);
+      }
+
+      .app-shell {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+
+      header {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: clamp(1.35rem, 2.5vw, 2rem);
+      }
+
+      .sub {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .tabs {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .tab-btn {
+        border: 1px solid var(--border);
+        background: #f8fafc;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.55rem 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      .panel {
+        display: none;
+      }
+
+      .panel.active {
+        display: block;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+        padding: 0.55rem 0.65rem;
+        background: #fff;
+      }
+
+      textarea {
+        min-height: 80px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 0.55rem;
+        padding: 0.65rem 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid #cbd5e1;
+        border-radius: 0.55rem;
+        padding: 0.65rem 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: #f8fafc;
+      }
+
+      .btn-danger {
+        color: #991b1b;
+        border-color: #fecaca;
+        background: #fff1f2;
+      }
+
+      .btn-danger:hover {
+        background: #ffe4e6;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .how-to-list {
+        margin: 0;
+        padding-left: 1.1rem;
+        color: #374151;
+      }
+
+      .how-to-list li {
+        margin: 0.4rem 0;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .stat {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        background: #f8fcff;
+      }
+
+      .stat-title {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .stat-value {
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .log-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .log-item {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.7rem;
+        background: #fff;
+      }
+
+      .log-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.3rem;
+        font-size: 0.92rem;
+      }
+
+      .empty {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .dashboard-note {
+        margin-top: 0;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <h1>Baby Schedule Logger</h1>
+        <p class="sub">A simple starter app to log feedings, sleep, diapers, and notes by day.</p>
+        <div class="tabs" role="tablist" aria-label="Main views">
+          <button class="tab-btn active" data-tab="today" role="tab" aria-selected="true">Current Day Log</button>
+          <button class="tab-btn" data-tab="dashboard" role="tab" aria-selected="false">Dashboard (prototype)</button>
+        </div>
+      </header>
+
+      <section id="today" class="panel active" role="tabpanel">
+        <div class="card">
+          <h2>How to Play Around</h2>
+          <ol class="how-to-list">
+            <li>Keep today’s date, choose a type (like Feeding), then add amount and notes.</li>
+            <li>Click <strong>Add Log Entry</strong> and watch it appear in the list below.</li>
+            <li>Switch the date to see or log another day.</li>
+            <li>Switch to <strong>Dashboard</strong> to view totals across all saved entries.</li>
+          </ol>
+          <p>
+            Tip: data is saved in your browser only. Use reset when you want a fresh start.
+          </p>
+          <div class="button-row">
+            <button id="fill-sample" class="btn-secondary" type="button">Fill with sample entry</button>
+            <button id="reset-data" class="btn-secondary btn-danger" type="button">Reset all saved data</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Log an Item</h2>
+          <form id="log-form">
+            <div class="row">
+              <div>
+                <label for="log-date">Date</label>
+                <input id="log-date" name="date" type="date" required />
+              </div>
+              <div>
+                <label for="log-time">Time</label>
+                <input id="log-time" name="time" type="time" required />
+              </div>
+              <div>
+                <label for="log-type">Type</label>
+                <select id="log-type" name="type" required>
+                  <option value="Feeding">Feeding</option>
+                  <option value="Sleep">Sleep</option>
+                  <option value="Diaper">Diaper</option>
+                  <option value="Medication">Medication</option>
+                  <option value="Activity">Activity</option>
+                  <option value="Note">General note</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="log-amount">Amount / Duration</label>
+                <input id="log-amount" name="amount" type="text" placeholder="e.g. 4 oz, 45 min" />
+              </div>
+              <div>
+                <label for="log-mood">Baby Mood</label>
+                <select id="log-mood" name="mood">
+                  <option value="">Not set</option>
+                  <option>Happy</option>
+                  <option>Sleepy</option>
+                  <option>Fussy</option>
+                  <option>Calm</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="log-notes">Notes</label>
+              <textarea id="log-notes" name="notes" placeholder="Anything important to remember?"></textarea>
+            </div>
+            <p>
+              <button class="btn-primary" type="submit">Add Log Entry</button>
+            </p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Day Snapshot</h2>
+          <div class="stats" id="day-stats"></div>
+        </div>
+
+        <div class="card">
+          <h2>Entries for Selected Day</h2>
+          <ul id="day-entries" class="log-list"></ul>
+        </div>
+      </section>
+
+      <section id="dashboard" class="panel" role="tabpanel">
+        <div class="card">
+          <h2>Dashboard (Early Draft)</h2>
+          <p class="dashboard-note">
+            This is your future centralized view. For now it shows totals from all saved logs in this browser.
+          </p>
+          <div class="stats" id="overall-stats"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "baby-schedule-logs-v1";
+      const tabs = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+      const form = document.getElementById("log-form");
+      const dateInput = document.getElementById("log-date");
+      const timeInput = document.getElementById("log-time");
+      const dayEntries = document.getElementById("day-entries");
+      const dayStats = document.getElementById("day-stats");
+      const overallStats = document.getElementById("overall-stats");
+      const fillSampleBtn = document.getElementById("fill-sample");
+      const resetDataBtn = document.getElementById("reset-data");
+
+      function todayString() {
+        const now = new Date();
+        return now.toISOString().split("T")[0];
+      }
+
+      function nowTimeString() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      }
+
+      function loadLogs() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLogs(logs) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      }
+
+      function statsMarkup(entries) {
+        const counts = entries.reduce(
+          (acc, item) => {
+            acc.total += 1;
+            acc[item.type] = (acc[item.type] || 0) + 1;
+            return acc;
+          },
+          { total: 0 }
+        );
+
+        const labels = ["total", "Feeding", "Sleep", "Diaper", "Medication", "Activity", "Note"];
+        return labels
+          .map((label) => {
+            const value = counts[label] || 0;
+            const title = label === "total" ? "Total Entries" : label;
+            return `<div class="stat"><div class="stat-title">${title}</div><div class="stat-value">${value}</div></div>`;
+          })
+          .join("");
+      }
+
+      function sortByDateTime(entries) {
+        return [...entries].sort((a, b) => {
+          const aDate = `${a.date}T${a.time || "00:00"}`;
+          const bDate = `${b.date}T${b.time || "00:00"}`;
+          return aDate < bDate ? 1 : -1;
+        });
+      }
+
+      function renderDay() {
+        const selectedDate = dateInput.value;
+        const allLogs = loadLogs();
+        const forDay = sortByDateTime(allLogs.filter((item) => item.date === selectedDate));
+
+        dayStats.innerHTML = statsMarkup(forDay);
+
+        if (!forDay.length) {
+          dayEntries.innerHTML = `<li class="empty">No entries yet for this day.</li>`;
+          return;
+        }
+
+        dayEntries.innerHTML = forDay
+          .map(
+            (entry) => `<li class="log-item">
+                <div class="log-meta"><strong>${entry.type}</strong><span>${entry.time || "--:--"}</span></div>
+                <div><strong>Amount/Duration:</strong> ${entry.amount || "-"}</div>
+                <div><strong>Mood:</strong> ${entry.mood || "-"}</div>
+                <div><strong>Notes:</strong> ${entry.notes || "-"}</div>
+              </li>`
+          )
+          .join("");
+      }
+
+      function renderDashboard() {
+        const allLogs = loadLogs();
+        overallStats.innerHTML = statsMarkup(allLogs);
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabs.forEach((b) => {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle("active", panel.id === target);
+          });
+        });
+      });
+
+      dateInput.addEventListener("change", renderDay);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const entry = {
+          date: formData.get("date"),
+          time: formData.get("time"),
+          type: formData.get("type"),
+          amount: formData.get("amount").trim(),
+          mood: formData.get("mood"),
+          notes: formData.get("notes").trim(),
+          createdAt: new Date().toISOString()
+        };
+
+        const logs = loadLogs();
+        logs.push(entry);
+        saveLogs(logs);
+
+        form.reset();
+        dateInput.value = entry.date;
+        timeInput.value = nowTimeString();
+
+        renderDay();
+        renderDashboard();
+      });
+
+      fillSampleBtn.addEventListener("click", () => {
+        document.getElementById("log-type").value = "Feeding";
+        document.getElementById("log-amount").value = "4 oz";
+        document.getElementById("log-mood").value = "Calm";
+        document.getElementById("log-notes").value = "Sample note: finished bottle well.";
+      });
+
+      resetDataBtn.addEventListener("click", () => {
+        const confirmed = window.confirm("Delete all saved baby schedule entries from this browser?");
+        if (!confirmed) return;
+        localStorage.removeItem(STORAGE_KEY);
+        form.reset();
+        dateInput.value = todayString();
+        timeInput.value = nowTimeString();
+        renderDay();
+        renderDashboard();
+      });
+
+      dateInput.value = todayString();
+      timeInput.value = nowTimeString();
+      renderDay();
+      renderDashboard();
+    </script>
+  </body>
 </html>
